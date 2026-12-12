@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- Inherits everything from the library's one parent, SpringBootCode/pom.xml: Boot's
+       dependencyManagement, the Java level and every pinned build and quality plugin. -->
+  <parent>
+    <groupId>com.codivora.education</groupId>
+    <artifactId>codivora-edu-reactor</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+
+<groupId>com.codivora.education.12.vol2_02_collections_framework</groupId>
+  <artifactId>collections-framework-examples</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <properties>
+    <java.version>21</java.version>
+  </properties>
+  <modules>
+    <module>list-behavior</module>
+    <module>hash-map-keys</module>
+    <module>iteration-safety</module>
+    <module>ordered-maps</module>
+    <module>deque-priority-queue</module>
+    <module>concurrent-collections</module>
+    <module>enum-collections</module>
+    <module>iterable-list-iterator</module>
+  </modules>
+</project>

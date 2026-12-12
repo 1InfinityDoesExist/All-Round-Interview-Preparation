@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- Inherits everything from the library's one parent, SpringBootCode/pom.xml: Boot's
+       dependencyManagement, the Java level and every pinned build and quality plugin. -->
+  <parent>
+    <groupId>com.codivora.education</groupId>
+    <artifactId>codivora-edu-reactor</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+
+<groupId>com.codivora.education.12.vol2_advanced_architecture_patterns</groupId>
+  <artifactId>advanced-architecture-patterns-examples</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <properties>
+    <java.version>21</java.version>
+  </properties>
+  <modules>
+    <module>failover-pattern</module>
+    <module>aggregator-pattern</module>
+    <module>blue-green-deployment</module>
+    <module>soft-delete-pattern</module>
+    <module>distributed-cache-pattern</module>
+    <module>anti-corruption-layer-pattern</module>
+  </modules>
+</project>
