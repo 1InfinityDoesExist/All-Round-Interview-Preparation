@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -13,13 +16,16 @@ public class IterationService {
   private static final List<String> INITIAL =
       List.of("remove-first", "keep-one", "keep-two", "remove-last");
 
+  private final Map<String, Supplier<IterationView>> modes =
+      Map.of(
+          "unsafe", this::unsafe,
+          "iterator", this::iteratorOwned,
+          "remove-if", this::removeIf);
+
   public IterationView demonstrate(String mode) {
-    return switch (mode) {
-      case "unsafe" -> unsafe();
-      case "iterator" -> iteratorOwned();
-      case "remove-if" -> removeIf();
-      default -> throw new UnknownIterationModeException(mode);
-    };
+    return Optional.ofNullable(modes.get(mode))
+        .orElseThrow(() -> new UnknownIterationModeException(mode))
+        .get();
   }
 
   private IterationView unsafe() {

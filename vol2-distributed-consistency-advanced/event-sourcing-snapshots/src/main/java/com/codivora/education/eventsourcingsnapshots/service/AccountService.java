@@ -120,10 +120,6 @@ public class AccountService {
   }
 
   private BigDecimal replay(List<AccountEvent> events) {
-    BigDecimal balance = BigDecimal.ZERO;
-    for (AccountEvent event : events) {
-      balance = balance.add(event.getAmount());
-    }
-    return balance;
+    return events.stream().map(AccountEvent::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
   }
 }

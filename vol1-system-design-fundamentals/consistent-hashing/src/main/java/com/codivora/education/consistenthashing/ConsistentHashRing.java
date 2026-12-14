@@ -5,6 +5,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.IntStream;
 
 /**
  * A textbook consistent hash ring. Both physical nodes and lookup keys are hashed into the same
@@ -38,16 +39,14 @@ public class ConsistentHashRing<T> {
 
   /** Places {@code virtualNodeCount} replicas of {@code node} onto the ring. */
   public synchronized void addNode(T node) {
-    for (int replica = 0; replica < virtualNodeCount; replica++) {
-      ring.put(hash(virtualNodeKey(node, replica)), node);
-    }
+    IntStream.range(0, virtualNodeCount)
+        .forEach(replica -> ring.put(hash(virtualNodeKey(node, replica)), node));
   }
 
   /** Removes every replica of {@code node} from the ring. */
   public synchronized void removeNode(T node) {
-    for (int replica = 0; replica < virtualNodeCount; replica++) {
-      ring.remove(hash(virtualNodeKey(node, replica)));
-    }
+    IntStream.range(0, virtualNodeCount)
+        .forEach(replica -> ring.remove(hash(virtualNodeKey(node, replica))));
   }
 
   /**

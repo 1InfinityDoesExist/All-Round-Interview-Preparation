@@ -4,8 +4,9 @@ import com.codivora.education.exceptionchaining.dto.ExceptionChainView;
 import com.codivora.education.exceptionchaining.exception.AccountLookupException;
 import com.codivora.education.exceptionchaining.exception.RepositoryFailureException;
 import java.net.SocketException;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -37,10 +38,10 @@ public class ExceptionChainingService {
 
   private ExceptionChainView describe(
       String mode, boolean preserve, AccountLookupException thrown) {
-    List<String> chain = new ArrayList<>();
-    for (Throwable current = thrown; current != null; current = current.getCause()) {
-      chain.add(current.getClass().getSimpleName() + ": " + current.getMessage());
-    }
+    List<String> chain =
+        Stream.iterate(thrown, Objects::nonNull, Throwable::getCause)
+            .map(current -> current.getClass().getSimpleName() + ": " + current.getMessage())
+            .toList();
     Throwable root = thrown;
     while (root.getCause() != null) {
       root = root.getCause();

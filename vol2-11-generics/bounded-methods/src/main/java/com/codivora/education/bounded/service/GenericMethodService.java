@@ -3,6 +3,7 @@ package com.codivora.education.bounded.service;
 import com.codivora.education.bounded.dto.GenericMethodRequest;
 import com.codivora.education.bounded.dto.GenericMethodView;
 import com.codivora.education.bounded.exception.InvalidGenericMethodRequestException;
+import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
@@ -27,16 +28,7 @@ public class GenericMethodService {
   }
 
   private static <T extends Comparable<T>> T maxOrNull(List<T> values) {
-    if (values.isEmpty()) {
-      return null;
-    }
-    T best = values.getFirst();
-    for (T value : values) {
-      if (value.compareTo(best) > 0) {
-        best = value;
-      }
-    }
-    return best;
+    return values.stream().max(Comparator.naturalOrder()).orElse(null);
   }
 
   private void validate(GenericMethodRequest request) {

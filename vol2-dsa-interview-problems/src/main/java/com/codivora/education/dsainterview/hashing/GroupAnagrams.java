@@ -36,8 +36,7 @@ public class GroupAnagrams {
       count[s.charAt(i) - 'a']++;
       count[t.charAt(i) - 'a']--;
     }
-    for (int c : count) if (c != 0) return false;
-    return true;
+    return Arrays.stream(count).allMatch(c -> c == 0);
   }
 
   public static List<List<String>> groupAnagrams(String[] strs) {

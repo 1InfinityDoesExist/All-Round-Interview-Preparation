@@ -13,6 +13,14 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class EnumFeatureService {
+  private static final Map<Status, String> ACTIONS = new EnumMap<>(Status.class);
+
+  static {
+    ACTIONS.put(Status.ACTIVE, "start");
+    ACTIONS.put(Status.PAUSED, "hold");
+    ACTIONS.put(Status.CLOSED, "stop");
+  }
+
   public EnumFeatureView evaluate(EnumRequest request) {
     if (request == null || request.status() == null || request.operation() == null) {
       throw new InvalidEnumRequestException("status and operation are required");
@@ -51,10 +59,6 @@ public class EnumFeatureService {
   }
 
   private String action(Status status) {
-    return switch (status) {
-      case ACTIVE -> "start";
-      case PAUSED -> "hold";
-      case CLOSED -> "stop";
-    };
+    return ACTIONS.get(status);
   }
 }

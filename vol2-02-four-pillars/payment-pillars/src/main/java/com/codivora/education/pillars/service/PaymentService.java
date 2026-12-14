@@ -5,17 +5,20 @@ import com.codivora.education.pillars.domain.Payment;
 import com.codivora.education.pillars.domain.UpiPayment;
 import com.codivora.education.pillars.dto.PaymentRequest;
 import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PaymentService {
+  private static final Map<String, Function<String, Payment>> FACTORIES =
+      Map.of("UPI", UpiPayment::new, "CARD", CardPayment::new);
+
   public Map<String, Object> pay(PaymentRequest request) {
     Payment payment =
-        switch (request.method().toUpperCase()) {
-          case "UPI" -> new UpiPayment(request.credential());
-          case "CARD" -> new CardPayment(request.credential());
-          default -> throw new IllegalArgumentException("method must be UPI or CARD");
-        };
+        Optional.ofNullable(FACTORIES.get(request.method().toUpperCase()))
+            .orElseThrow(() -> new IllegalArgumentException("method must be UPI or CARD"))
+            .apply(request.credential());
     return Map.of(
         "abstraction", "service depends on Payment",
         "encapsulation", "credential remains private and is exposed only in masked form",
